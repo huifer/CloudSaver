@@ -1,0 +1,16 @@
+{
+  "skill": "cost-audit-master",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "full-audit",
+      "name": "Full Cost Audit",
+      "description": "Should coordinate multi-service audit",
+      "input": "Run a comprehensive cost audit for all our cloud services",
+      "expected": {
+        "should_contain": ["Supabase", "Cloudflare", "Redis", "prioritize"],
+        "should_reference": "references/full-audit.md"
+      }
+    }
+  ]
+}

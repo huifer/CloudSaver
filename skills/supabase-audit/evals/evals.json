@@ -1,0 +1,36 @@
+{
+  "skill": "supabase-audit",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "detect-slow-queries",
+      "name": "Detect Slow Queries",
+      "description": "Should identify expensive queries using pg_stat_statements",
+      "input": "Our Supabase database is slow, help us find the problem",
+      "expected": {
+        "should_contain": ["pg_stat_statements", "total_exec_time"],
+        "should_reference": "references/slow-queries.md"
+      }
+    },
+    {
+      "id": "recommend-indexes",
+      "name": "Recommend Indexes",
+      "description": "Should suggest missing indexes",
+      "input": "Queries on user_id and status columns are slow",
+      "expected": {
+        "should_contain": ["CREATE INDEX", "composite"],
+        "should_reference": "references/index-optimization.md"
+      }
+    },
+    {
+      "id": "check-table-bloat",
+      "name": "Check Table Bloat",
+      "description": "Should identify dead tuples and suggest vacuum",
+      "input": "Our database size keeps growing even after deleting data",
+      "expected": {
+        "should_contain": ["VACUUM", "dead tuples", "autovacuum"],
+        "should_reference": "references/table-bloat.md"
+      }
+    }
+  ]
+}

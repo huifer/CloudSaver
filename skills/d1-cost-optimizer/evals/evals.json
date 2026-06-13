@@ -1,0 +1,36 @@
+{
+  "skill": "d1-cost-optimizer",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "detect-unindexed-join",
+      "name": "Detect Unindexed JOIN",
+      "description": "Should identify missing indexes on JOIN columns",
+      "input": "Analyze this query: SELECT c.*, COUNT(o.id) FROM campaigns c LEFT JOIN offers o ON o.campaign_id = c.id GROUP BY c.id",
+      "expected": {
+        "should_contain": ["CREATE INDEX", "idx_offers_campaign_id"],
+        "should_reference": "references/unindexed-join.md"
+      }
+    },
+    {
+      "id": "detect-deep-pagination",
+      "name": "Detect Deep Pagination",
+      "description": "Should identify OFFSET performance issues",
+      "input": "Our paginated query with OFFSET 10000 is slow",
+      "expected": {
+        "should_contain": ["cursor-based", "keyset pagination"],
+        "should_reference": "references/deep-pagination.md"
+      }
+    },
+    {
+      "id": "recommend-denormalization",
+      "name": "Recommend Denormalization",
+      "description": "Should suggest denormalization for read-heavy workloads",
+      "input": "We have a list page that counts related records 100K times per day",
+      "expected": {
+        "should_contain": ["trigger", "denormalization", "offer_count"],
+        "should_reference": "references/denormalization-trigger.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill": "spend-cap-manager",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "configure-spend-cap",
+      "name": "Configure Spend Cap",
+      "description": "Should enable spend caps for Supabase",
+      "input": "Help us prevent unexpected Supabase charges",
+      "expected": {
+        "should_contain": ["Spend Cap", "Dashboard", "threshold"],
+        "should_reference": "references/supabase-spend-cap.md"
+      }
+    },
+    {
+      "id": "implement-budget-control",
+      "name": "Implement Budget Control",
+      "description": "Should create custom budget limits for Cloudflare",
+      "input": "We need to limit Cloudflare Workers usage",
+      "expected": {
+        "should_contain": ["KV", "counter", "rate limit"],
+        "should_reference": "references/cloudflare-budget.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill": "redis-audit",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "optimize-memory",
+      "name": "Optimize Memory",
+      "description": "Should suggest TTLs and data structure optimization",
+      "input": "Redis memory usage is too high",
+      "expected": {
+        "should_contain": ["TTL", "EXPIRE", "hash"],
+        "should_reference": "references/memory-optimization.md"
+      }
+    },
+    {
+      "id": "detect-hot-keys",
+      "name": "Detect Hot Keys",
+      "description": "Should identify and suggest sharding for hot keys",
+      "input": "Some keys are receiving too much traffic",
+      "expected": {
+        "should_contain": ["sharding", "hotkeys", "MONITOR"],
+        "should_reference": "references/hot-key-optimization.md"
+      }
+    }
+  ]
+}

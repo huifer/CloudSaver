@@ -1,0 +1,26 @@
+{
+  "skill": "query-rewriter",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "fix-select-star",
+      "name": "Fix SELECT *",
+      "description": "Should suggest specific columns instead of SELECT *",
+      "input": "Our query uses SELECT * and is slow",
+      "expected": {
+        "should_contain": ["specific columns", "SELECT *"],
+        "should_reference": "references/select-star.md"
+      }
+    },
+    {
+      "id": "fix-n-plus-one",
+      "name": "Fix N+1 Query",
+      "description": "Should suggest JOIN or batch for N+1 patterns",
+      "input": "We loop through users and query orders for each one",
+      "expected": {
+        "should_contain": ["JOIN", "batch", "DataLoader"],
+        "should_reference": "references/n-plus-one.md"
+      }
+    }
+  ]
+}

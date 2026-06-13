@@ -1,0 +1,26 @@
+{
+  "skill": "cost-monitor",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "setup-alerts",
+      "name": "Setup Alerts",
+      "description": "Should configure threshold-based notifications",
+      "input": "Help us set up cost alerts for our cloud services",
+      "expected": {
+        "should_contain": ["threshold", "webhook", "notification"],
+        "should_reference": "references/alert-setup.md"
+      }
+    },
+    {
+      "id": "analyze-trends",
+      "name": "Analyze Trends",
+      "description": "Should identify cost patterns and forecast",
+      "input": "We want to understand our cost growth patterns",
+      "expected": {
+        "should_contain": ["trend", "forecast", "growth rate"],
+        "should_reference": "references/trend-analysis.md"
+      }
+    }
+  ]
+}

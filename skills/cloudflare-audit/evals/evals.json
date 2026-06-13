@@ -1,0 +1,26 @@
+{
+  "skill": "cloudflare-audit",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "optimize-workers",
+      "name": "Optimize Workers",
+      "description": "Should suggest caching and bundle optimization",
+      "input": "Our Workers invocations are too high",
+      "expected": {
+        "should_contain": ["Cache API", "bundle size", "Smart Placement"],
+        "should_reference": "references/workers-optimization.md"
+      }
+    },
+    {
+      "id": "optimize-kv",
+      "name": "Optimize KV",
+      "description": "Should suggest batch operations and TTL",
+      "input": "KV operations are exceeding free tier",
+      "expected": {
+        "should_contain": ["batch", "TTL", "metadata"],
+        "should_reference": "references/kv-optimization.md"
+      }
+    }
+  ]
+}

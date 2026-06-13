@@ -1,0 +1,26 @@
+{
+  "skill": "index-optimizer",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "recommend-composite",
+      "name": "Recommend Composite Index",
+      "description": "Should suggest composite index for multi-column queries",
+      "input": "Query filtering on user_id, status, and ordering by created_at is slow",
+      "expected": {
+        "should_contain": ["composite index", "column order"],
+        "should_reference": "references/composite-index.md"
+      }
+    },
+    {
+      "id": "detect-unused-indexes",
+      "name": "Detect Unused Indexes",
+      "description": "Should identify indexes with zero scans",
+      "input": "We have many indexes but writes are slow",
+      "expected": {
+        "should_contain": ["idx_scan", "DROP INDEX", "unused"],
+        "should_reference": "references/unused-index.md"
+      }
+    }
+  ]
+}
